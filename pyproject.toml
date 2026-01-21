@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools==72.1.0", "wheel", "setuptools_scm"]
+requires = ["setuptools==72.1.0", "setuptools_scm", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,42 +7,43 @@ name = "paddleocr"
 # After each version release, the version number needs to be incremented
 dynamic = ["version"]
 description = "Awesome multilingual OCR and document parsing toolkits based on PaddlePaddle"
-authors = [
-    {name = "PaddlePaddle", email = "paddleocr@baidu.com"},
-]
-maintainers = [
-    {name = "PaddlePaddle", email = "paddleocr@baidu.com"},
-]
+authors = [{ name = "PaddlePaddle", email = "paddleocr@baidu.com" }]
+maintainers = [{ name = "PaddlePaddle", email = "paddleocr@baidu.com" }]
 readme = "README.md"
-requires-python = ">=3.8"
+requires-python = ">=3.9, <3.14"
 keywords = [
-    "ocr",
-    "textdetection",
-    "textrecognition",
-    "paddleocr",
-    "chineseocr",
-    "pp-ocr",
-    "pp-structure",
-    "document-parsing",
-    "pdf2markdown",
-    "kie",
-    "pp-chatocr",
-    "document-translation",
-    "rag"
+  "chineseocr",
+  "document-parsing",
+  "document-translation",
+  "kie",
+  "ocr",
+  "paddleocr",
+  "pdf2markdown",
+  "pp-chatocr",
+  "pp-ocr",
+  "pp-structure",
+  "rag",
+  "textdetection",
+  "textrecognition",
 ]
-license = {text = "Apache License 2.0"}
+license = { text = "Apache License 2.0" }
 classifiers = [
-    "Intended Audience :: Developers",
-    "Operating System :: OS Independent",
-    "Natural Language :: Chinese (Simplified)",
-    "Programming Language :: Python :: 3",
-    "Topic :: Utilities",
+  "Intended Audience :: Developers",
+  "Natural Language :: Chinese (Simplified)",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Utilities",
 ]
 dependencies = [
-    "paddlex[ocr-core]>=3.3.0,<3.4.0",
-    "PyYAML>=6",
-    "requests",
-    "typing-extensions>=4.12",
+  "PyYAML>=6",
+  "albumentations>=2.0.8",
+  "lmdb>=1.7.5",
+  "paddlepaddle-gpu>=3.3.0",
+  "paddlex[ocr-core]>=3.3.0,<3.4.0",
+  "rapidfuzz>=3.13.0",
+  "requests",
+  "scikit-image>=0.24.0",
+  "typing-extensions>=4.12",
 ]
 
 [project.urls]
@@ -69,7 +70,12 @@ namespaces = false
 version_scheme = 'release-branch-semver'
 
 [tool.pytest.ini_options]
-markers = [
-    "resource_intensive: mark a test as resource intensive"
-]
+markers = ["resource_intensive: mark a test as resource intensive"]
 addopts = "-m 'not resource_intensive'"
+
+[tool.uv.sources]
+paddlepaddle-gpu = [{ index = "paddlepaddle-cu130" }]
+[[tool.uv.index]]
+name = "paddlepaddle-cu130"
+url = "https://www.paddlepaddle.org.cn/packages/stable/cu130/"
+explicit = true
